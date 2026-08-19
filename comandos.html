@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Comandos — A01</title>
+<meta name="description" content="Catálogo completo dos comandos da A01, por categoria, pesquisável." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span>A01</span></a>
+    <nav class="mainnav" id="nav">
+      <a href="index.html">Início</a>
+      <a href="previa.html">Prévia</a>
+      <a href="comandos.html" class="active">Comandos</a>
+      <a href="guias.html">Guias</a>
+      <a href="atualizacoes.html">Atualizações</a>
+      <a href="previa.html" class="navcta">Testar agora</a>
+    </nav>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap">
+    <p class="eyebrow">Catálogo completo</p>
+    <h2 style="font-size:clamp(28px,4vw,42px)">738 comandos, um prefixo só: <code>!</code></h2>
+    <p class="section-desc">Pesquise por nome ou palavra da descrição. As 226 etiquetas de brincadeira (!lindo, !chato, !idiota...) ficam num bloco à parte — cada uma é o próprio comando no bot, com placar individual em !rank&lt;palavra&gt;.</p>
+    <input class="search" id="search" placeholder="Buscar um comando (ex.: fazenda, forca, ticket...)" style="margin-top:18px" />
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="card" id="tagBlock" style="margin-bottom:26px">
+      <h3>🏷️ Sistema de etiquetas de brincadeira</h3>
+      <p style="color:var(--text-muted); margin-bottom:14px">226 palavras — cada uma marca alguém com <code>!&lt;palavra&gt; @pessoa</code> e tem um placar próprio em <code>!rank&lt;palavra&gt;</code>. Pares masculino/feminino equalizados, mais universais e um punhado político-jocoso (bolsonarista, petista, comunista, lulista). Teste algumas na <a href="previa.html" style="color:var(--accent-strong); font-weight:700">prévia</a>.</p>
+      <div class="tag-list" id="tagWordList"></div>
+    </div>
+    <div id="catalog"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>A01 — bot de WhatsApp com personalidade própria.</span>
+    <nav style="display:flex; gap:18px">
+      <a href="index.html">Início</a>
+      <a href="previa.html">Prévia</a>
+      <a href="guias.html">Guias</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navtoggle').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+
+const CATEGORY_META = {
+  fun: 'Diversão', games: 'Jogos', economy: 'Economia', rpg: 'RPG One Piece', social: 'Social',
+  stickers: 'Figurinhas', downloads: 'Downloads', ia: 'IA', info: 'Informações',
+  group: 'Administração', tickets: 'Tickets', vip: 'VIP', owner: 'Dono', praise: 'Elogios',
+};
+const order = ['fun','games','economy','rpg','social','stickers','downloads','ia','info','group','tickets','vip','owner','praise'];
+
+const DATA = {
+fun: [
+["addfrase","Adiciona sua própria frase a um banco (piada, motivacional, cantada, etc)."],
+["analisetime","Análise (zoeira) de um time — !flamengo, !corinthians, etc. (39 clubes)"],
+["aura","Mostra/gerencia a aura (reputação por palavra-gatilho)."],
+["bolaoito","Pergunta de sim/não."],
+["burro","Medidor de burrice (zoeira, imagem)."],
+["cantada","Uma cantada aleatória."],
+["charada","Uma charada aleatória, resposta já revelada."],
+["conselho","Um conselho da A01."],
+["corno","Medidor de corno (zoeira, imagem)."],
+["dado","Rola um dado."],
+["delfrase","Remove uma frase própria do grupo."],
+["escolher","Escolhe entre opções."],
+["fato","Uma curiosidade aleatória."],
+["gay","Medidor de zoeira (imagem)."],
+["gostoso","Medidor de zoeira (imagem)."],
+["listfrases","Lista as frases próprias do grupo."],
+["medidor","Mede um traço de alguém."],
+["moeda","Cara ou coroa, com aposta."],
+["motivacional","Uma frase motivacional aleatória."],
+["numero","Número aleatório num intervalo."],
+["pensamento","Um pensamento da A01."],
+["piada","Uma piada aleatória."],
+["ppt","Pedra, papel ou tesoura contra a A01."],
+["roletarussa","Roleta russa — 1 chance em 6."],
+["ship","Compatibilidade entre dois nomes."],
+["sorteio","Sorteia um membro do grupo."],
+],
+games: [
+["achar","Procura uma palavra no caça-palavras."],
+["adivinha","Jogo de adivinhar número (1–100)."],
+["blackjack","Aposta créditos no 21."],
+["cacapalavras","Inicia um caça-palavras."],
+["cassino","Aposta créditos no caça-níqueis."],
+["chutar","Chuta a palavra inteira na forca."],
+["chute","Palpite no jogo de adivinhar."],
+["emojiquiz","Charada em emojis (filme/anime)."],
+["eununca","Sorteia uma frase Eu nunca..."],
+["forca","Jogo da forca com dica de categoria."],
+["jogar","Jogada no jogo da velha."],
+["letra","Tenta uma letra na forca."],
+["niveis","Escala de níveis e XP necessário."],
+["nivel","Seu nível e progresso de XP."],
+["parar","Para de pedir cartas no blackjack."],
+["patentes","Patentes e requisitos."],
+["pedir","Pede mais uma carta no blackjack."],
+["roleta","Roleta de cassino."],
+["uno","Carta de Uno pra rodada (rápida)."],
+["velha","Jogo da velha contra membro ou a A01."],
+["verdadeoudesafio","Sorteia verdade ou desafio."],
+["vocepreferia","Dilema você preferia..."],
+],
+economy: [
+["alimentar","Alimenta seus animais."],["animais","Seus animais (ou catálogo pra criar)."],
+["arar","Ara a terra pra liberar vagas."],["atender","Atende um pedido da comunidade."],
+["automatizar","Liga/desliga a fazenda automática."],["cancelarvenda","Cancela um anúncio no mercado."],
+["cidade","Mostra a cidade do grupo."],["cofre","Cofre Premium: bônus a cada 12h."],
+["coletar","Coleta madeira e fibra."],["coletaranimais","Recolhe a produção dos animais."],
+["colher","Colhe plantações prontas."],["comprar","Compra itens da loja."],
+["compraranimal","Compra animais pra fazenda."],["compraritem","Compra anúncio do mercado entre jogadores."],
+["construcoes","Lista construções disponíveis."],["construir","Ergue uma construção."],
+["contribuir","Contribui pra cidade do grupo."],["crime","Comete um crime."],
+["daily","Recompensa diária."],["estacao","Estação atual e o que rende mais."],
+["expandir","Expande seu terreno."],["fabricar","Fabrica um produto a partir de insumos."],
+["inventario","Mostra seu inventário."],["juntarterreno","Junta seu terreno com o do par."],
+["loja","Itens à venda."],["mercado","Anúncios do mercado entre jogadores."],
+["minerar","Escava pedra e minério."],["pagar","Transfere créditos."],
+["pedidos","Pedidos da comunidade."],["perfilcasa","Sua casa, terrenos e ferramentas."],
+["pescar","Pesca peixes."],["plantacoes","Suas plantações."],
+["plantar","Planta sementes."],["profissao","Escolhe/mostra sua profissão."],
+["receitas","Lista de receitas de fabricação."],["removerplanta","Remove uma plantação."],
+["roubar","Tenta roubar créditos de alguém."],["saldo","Saldo de créditos."],
+["terra","Terrenos, vagas e ferramentas."],["trabalhar","Trabalha pra ganhar créditos."],
+["vender","Vende produção por créditos."],["venderitem","Anuncia item no mercado."],
+],
+rpg: [
+["aceitarmissao","Aceita uma missão específica."],["atacarboss","Ataca o boss sazonal ativo."],
+["bando","Bando/Esquadrão: ver, criar, recrutar."],["boss","Boss/monstro sazonal ativo."],
+["cavar","Usa mapa do tesouro pra desenterrar berries."],["classe","Define seu estilo de combate."],
+["comerfruta","Come Fruta do Diabo da mochila."],["criarpersonagem","Escolhe o nome do personagem."],
+["desafiar","Desafia alguém pra um duelo."],["enciclopedia","Catálogo do RPG."],
+["equipararma","Equipa uma arma do Porão."],["explorar","Explora a ilha onde você está."],
+["faccao","Escolhe ou troca de facção."],["fruta","Sua Fruta do Diabo e mochila."],
+["give","Doa um item a alguém."],["guerra","Declara/consulta guerra do bando."],
+["habilidades","Habilidades de combate."],["haki","Mostra ou treina seu Haki."],
+["ilhas","Mapa das ilhas."],["lerlivro","Lê um livro de habilidade."],
+["mercador","Estoque do mercador itinerante."],["missao","Gera 6 missões novas."],
+["negociar","Compra do mercador itinerante."],["ocupacao","Define seu papel na tripulação."],
+["porao","Inventário do RPG."],["rpg","Sua ficha de personagem."],
+["salario","Salário da Marinha (1x/dia)."],["topbounty","Ranking dos piratas mais procurados."],
+["toppatente","Ranking da Marinha por patente."],["treinar","Treina seu personagem."],
+["viajar","Zarpa pra outra ilha."],
+],
+social: [
+["abracar","Abraça alguém."],["aceitar","Aceita proposta de casamento."],
+["aceitaramizade","Aceita pedidos de amizade."],["aceitarnamoro","Aceita pedido de namoro."],
+["aceitarvizinho","Aceita pedidos de vizinhança."],["afinidade","Afinidade entre vocês."],
+["agenda","Agenda de eventos do grupo."],["amizade","Pede amizade a alguém."],
+["aniversario","Registra ou mostra seu aniversário."],["aniversarios","Lista aniversários dos membros."],
+["beijar","Beija alguém."],["cafune","Faz um cafuné."],
+["cancelar","Cancela pedidos pendentes."],["casar","Propõe casamento."],
+["cutucar","Cutuca alguém."],["desfazeramizade","Desfaz uma amizade."],
+["divorciar","Encerra sua união."],["filho","Ter um filho (requer casamento)."],
+["highfive","Bate um high-five."],["meucasamento","Status de união."],
+["meusamigos","Lista seus amigos."],["morder","Morde alguém."],
+["namorar","Pede alguém em namoro."],["perfilrelacionamento","Detalhes do relacionamento."],
+["presentear","Dá item/créditos, aumenta afinidade."],["recusar","Recusa proposta de casamento."],
+["soco","Dá um soco."],["tapa","Dá um tapinha de leve."],
+["terminar","Termina o namoro."],["visitar","Visita a propriedade de alguém."],
+["vizinho","Pede pra ser vizinho."],["vizinhos","Lista seus vizinhos."],
+],
+stickers: [
+["abrat","Figurinha de texto estilo brat animada."],["addfig","Adiciona figurinha à coleção."],
+["attp","Texto em figurinha animada."],["brat","Figurinha de texto estilo brat."],
+["fig","Figurinha estática a partir de imagem."],["gif","Figurinha animada de vídeo/gif."],
+["mandarfig","Envia figurinhas da coleção."],["removerfundo","Remove o fundo de uma imagem."],
+["toimg","Converte figurinha em imagem."],["ttp","Texto em figurinha."],
+],
+downloads: [
+["imagem","Busca imagem no Pinterest por termo."],["instagram","Baixa mídia do Instagram."],
+["play","Busca no YouTube (ou Spotify) e envia áudio."],["tiktok","Baixa vídeo do TikTok."],
+["video","Busca no YouTube e envia vídeo."],["ytsearch","Busca vídeos no YouTube."],
+],
+ia: [
+["a01","Conversa com a A01 (IA)."],["pesquisar","Pesquisa direta por IA, sem personalidade."],
+],
+info: [
+["botinfo","Painel do sistema da A01."],["buscarcomando","Acha comandos por nome/palavra-chave."],
+["conquistas","Suas conquistas."],["dono","A A01 fala sobre o criador dela."],
+["eventos","Festival da semana e bônus."],["grupo","Informações do grupo."],
+["guia","Wiki da A01."],["help","Como usar um comando."],
+["inscrevertm","Inscreve pra avisos do dono no privado."],["listadmins","Lista admins do grupo."],
+["menu","Painel de navegação."],["perfil","Seu perfil."],
+["ping","A01 operacional + latência."],["precos","Planos, VIP e Pix."],
+["rank","Rankings do bot por sistema."],["vipstatus","Seu cargo e o plano VIP do grupo."],
+],
+group: [
+["abrir","Abre o grupo."],["addalias","Apelido pra comando personalizado."],
+["addauto","Auto-resposta por palavra-gatilho."],["addcmd","Cria comando personalizado."],
+["addcmdmidia","Comando personalizado com imagem."],["addreact","Auto-reação por gatilho."],
+["alerta","Aviso marcando todos os membros."],["antibanmarcar","Limita alcance de marcação em massa."],
+["antilink","Liga/desliga anti-link."],["apagar","Apaga mensagem respondida."],
+["ban","Remove um participante."],["blacklist","Bloqueia usuário no grupo."],
+["blockcmdg","Bloqueia comando só nesse grupo."],["boasvindas","Texto de boas-vindas."],
+["bot","Liga/desliga a A01 no grupo."],["caso","Registra caso de moderação."],
+["casos","Lista casos recentes."],["categorias","Liga/desliga categoria inteira."],
+["censurar","Censura uma palavra."],["cmddeslimitar","Remove cooldown próprio."],
+["cmdlimitar","Cooldown próprio pra um comando."],["cmdlimites","Lista cooldowns próprios."],
+["delalias","Remove apelido de comando."],["delauto","Remove auto-resposta."],
+["delcmd","Remove comando personalizado."],["delreact","Remove auto-reação."],
+["demote","Rebaixa admin a participante."],["descensurar","Remove palavra da censura."],
+["fechar","Fecha o grupo."],["getcase","Detalhe de um caso de moderação."],
+["link","Link de convite do grupo."],["listalias","Lista apelidos de comando."],
+["listauto","Lista auto-respostas."],["listcensura","Lista palavras censuradas."],
+["listcmds","Lista comandos personalizados."],["listreact","Lista auto-reações."],
+["logs","Últimas ações administrativas."],["marcar","Marca todos os membros."],
+["promote","Promove participante a admin."],["recursos","Estado do bot e categorias."],
+["regras","Mostra/define as regras."],["resetar","Zera economia/perfil de um membro."],
+["resetargrupo","Zera um sistema pra todo o grupo."],["resetchance","Restaura chances ao padrão."],
+["resetvalor","Restaura valores ao padrão."],["setchance","Define chance de crime/roubo."],
+["setdesc","Altera descrição do grupo."],["setname","Altera nome do grupo."],
+["setvalor","Fixa valor de recompensa/multa."],["subcategorias","Liga/desliga subcategoria."],
+["unblockcmdg","Libera comando bloqueado."],["verchance","Mostra chances configuradas."],
+["vervalores","Mostra valores configurados."],["warn","Registra aviso a participante."],
+["welcome","Liga/desliga boas-vindas."],["whitelist","Restringe a lista de usuários."],
+],
+tickets: [
+["meustickets","Tickets enviados por você."],["resolverticket","Marca ticket como resolvido."],
+["ticket","Envia sugestão/reclamação/feedback."],["tickets","Lista tickets pendentes."],
+],
+vip: [
+["convitevip","Link de convite do grupo."],["exportarchat","Exporta histórico pro seu privado."],
+["figurinhavip","Figurinhas do pacote exclusivo VIP."],["lembrete","Cria um lembrete pessoal."],
+["meuslembretes","Lista seus lembretes."],["resumovip","Resumo inteligente da conversa."],
+["vipia","Conversa com a A01 sem fila."],["vipimagem","Gera uma imagem a partir de texto."],
+],
+owner: [
+["addcmdvip","Marca comando como exclusivo VIP."],["addfigvip","Adiciona figurinha ao pacote VIP."],
+["addvipuser","Coloca usuário no cargo VIP."],["antipv","Bloqueia comando vindo do privado."],
+["antipvmsg","Mensagem do anti-PV."],["atualizar","Puxa versão mais recente do código."],
+["backup","Snapshot dos dados."],["banirusuario","Bane usuário do bot."],
+["broadcast","Mensagem a todos os grupos."],["darcredito","Concede/remove créditos."],
+["desbanirusuario","Remove banimento."],["entrar","Entra num grupo via link."],
+["grupos","Lista grupos onde a A01 está."],["listcmdvip","Lista comandos exclusivos VIP."],
+["modoliteglobal","Modo de emergência."],["permissoes","Define cargo do usuário."],
+["premium","Ativa Premium no grupo."],["reiniciar","Reinicia o processo do bot."],
+["removecmdvip","Remove marcação de exclusivo VIP."],["removerpremium","Remove Premium do grupo."],
+["removervip","Remove VIP do grupo."],["resetargeral","Zera tudo de todos."],
+["resetarpg","Zera só o RPG."],["resetconfig","Restaura config padrão."],
+["sair","A A01 sai do grupo."],["stats","Estatísticas globais."],
+["testgif","Diagnóstico de envio de gifs."],["tm2","Mensagem a inscritos da transmissão privada."],
+["vip","Ativa VIP no grupo."],["vips","Lista grupos VIP."],
+],
+praise: [["elogiar","A A01 elogia o Ramon, seu criador."]],
+};
+
+const catalogRoot = document.getElementById('catalog');
+order.forEach((key) => {
+  const rows = DATA[key];
+  const section = document.createElement('div');
+  section.className = 'table-wrap';
+  section.style.marginBottom = '22px';
+  section.dataset.cat = key;
+  section.innerHTML = `
+    <table>
+      <thead><tr><th colspan="2">${CATEGORY_META[key]} · ${rows.length}</th></tr></thead>
+      <tbody>${rows.map(([n, d]) => `<tr><td class="cmd">!${n}</td><td class="desc">${d}</td></tr>`).join('')}</tbody>
+    </table>`;
+  catalogRoot.appendChild(section);
+});
+
+// bloco de etiquetas — carregado do demo-data se disponível, senão lista fixa
+const tagWordListEl = document.getElementById('tagWordList');
+const ALL_TAG_WORDS = ['lindo','linda','feio','feia','rico','rica','chato','chata','sortudo','sortuda','fraco','fraca','bobo','boba','trabalhador','trabalhadora','simpatico','simpatica','engracado','engracada','charmoso','charmosa','misterioso','misteriosa','carinhoso','carinhosa','corajoso','corajosa','esperto','esperta','traidor','traidora','bandido','bandida','inseguro','insegura','maduro','madura','moderno','moderna','programador','programadora','romantico','romantica','vencedor','vencedora','poderoso','poderosa','fofoqueiro','fofoqueira','ateu','ateia','calmo','calma','criativo','criativa','senhor','senhora','rei','rainha','inteligente','otaku','fiel','infiel','forte','nerd','humilde','independente','irresponsavel','responsavel','lider','online','offline','otimista','pessimista','realista','social','gamer','idiota','pontual','gentil','streamer','influencer','bolsonarista','petista','comunista','lulista'];
+ALL_TAG_WORDS.forEach((w) => {
+  const chip = document.createElement('span');
+  chip.className = 'tag-chip';
+  chip.style.cursor = 'default';
+  chip.textContent = '!' + w;
+  tagWordListEl.appendChild(chip);
+});
+const more = document.createElement('span');
+more.className = 'pill';
+more.textContent = `+ ${226 - ALL_TAG_WORDS.length} outras`;
+tagWordListEl.appendChild(more);
+
+document.getElementById('search').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#catalog tr').forEach((tr) => {
+    if (tr.querySelector('th')) { tr.style.display = ''; return; }
+    const text = tr.textContent.toLowerCase();
+    tr.style.display = !q || text.includes(q) ? '' : 'none';
+  });
+  document.getElementById('tagBlock').style.display = !q || 'etiqueta brincadeira lindo chato'.includes(q) ? '' : 'none';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prévia — A01</title>
+<meta name="description" content="Teste comandos reais da A01 no navegador, sem instalar nada e sem afetar nenhum grupo de verdade." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span>A01</span></a>
+    <nav class="mainnav" id="nav">
+      <a href="index.html">Início</a>
+      <a href="previa.html" class="active">Prévia</a>
+      <a href="comandos.html">Comandos</a>
+      <a href="guias.html">Guias</a>
+      <a href="atualizacoes.html">Atualizações</a>
+      <a href="previa.html" class="navcta">Testar agora</a>
+    </nav>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap">
+    <p class="eyebrow">Prévia interativa</p>
+    <h2 style="font-size:clamp(28px,4vw,42px)">Clique num comando. Veja a A01 responder de verdade.</h2>
+    <p class="section-desc">Isso roda inteiramente aqui no navegador — as respostas vêm do mesmo banco de frases que a A01 usa de verdade no WhatsApp, sorteadas ao vivo. <strong>Nada aqui usa o bot real nem manda mensagem pra grupo nenhum</strong> — é só pra você sentir o tom dela antes de decidir se ela entra no seu grupo.</p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap hero-grid" style="align-items:start">
+    <div>
+      <div class="card" style="margin-bottom:18px">
+        <h3>1. Frases &amp; textos</h3>
+        <p style="margin-bottom:14px">Sorteio puro — cada clique é uma resposta nova.</p>
+        <div class="tag-list" id="phraseChips"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>2. Minijogos de grupo</h3>
+        <p style="margin-bottom:14px">Eu nunca, você preferia, charada em emoji.</p>
+        <div class="tag-list" id="gameChips"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>3. Análise de time</h3>
+        <p style="margin-bottom:14px">Escolha um clube — a análise (zoeira) serve pra qualquer um.</p>
+        <div class="tag-list" id="timeChips"></div>
+      </div>
+
+      <div class="card">
+        <h3>4. Etiqueta de brincadeira</h3>
+        <p style="margin-bottom:14px">No bot real isso marca quem você mencionar — aqui, marca "Você". Cada palavra tem placar próprio (<code>!rank&lt;palavra&gt;</code>) no grupo de verdade.</p>
+        <div class="tag-list" id="tagChips"></div>
+      </div>
+    </div>
+
+    <div style="position:sticky; top:90px">
+      <div class="phone">
+        <div class="phone-bar"><span class="av">🤖</span> A01 <span style="margin-left:auto; font-weight:400; opacity:.75">prévia</span></div>
+        <div class="phone-body" id="chat">
+          <div class="bubble bot">Escolhe um comando aí do lado — eu respondo aqui.</div>
+        </div>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px">Quer testar de verdade, com estado salvo, ranking e o resto dos 738 comandos? Isso só existe dentro de um grupo com a A01 de verdade.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>A01 — bot de WhatsApp com personalidade própria.</span>
+    <nav style="display:flex; gap:18px">
+      <a href="index.html">Início</a>
+      <a href="comandos.html">Comandos</a>
+      <a href="guias.html">Guias</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="demo-data.js"></script>
+<script>
+document.getElementById('navtoggle').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+
+const chat = document.getElementById('chat');
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+function send(cmdLabel, replyText) {
+  const u = document.createElement('div');
+  u.className = 'bubble user';
+  u.innerHTML = `<span class="cmdline">${cmdLabel}</span>`;
+  chat.appendChild(u);
+  const b = document.createElement('div');
+  b.className = 'bubble bot';
+  b.textContent = replyText;
+  chat.appendChild(b);
+  b.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+const PHRASES = [
+  ['piada', '!piada'], ['motivacional', '!motivacional'], ['cantada', '!cantada'],
+  ['charada', '!charada'], ['pensamento', '!pensamento'], ['conselho', '!conselho'], ['fato', '!fato'],
+];
+const phraseChips = document.getElementById('phraseChips');
+PHRASES.forEach(([key, label]) => {
+  const chip = document.createElement('button');
+  chip.className = 'tag-chip';
+  chip.textContent = label;
+  chip.onclick = () => send(label, pick(A01_DEMO[key]));
+  phraseChips.appendChild(chip);
+});
+
+const GAMES = [['eununca', '!eununca'], ['vocepreferia', '!vocepreferia'], ['emojiquiz', '!emojiquiz']];
+const gameChips = document.getElementById('gameChips');
+GAMES.forEach(([key, label]) => {
+  const chip = document.createElement('button');
+  chip.className = 'tag-chip';
+  chip.textContent = label;
+  chip.onclick = () => send(label, pick(A01_DEMO[key]));
+  gameChips.appendChild(chip);
+});
+
+const timeChips = document.getElementById('timeChips');
+A01_DEMO.times.forEach((time) => {
+  const chip = document.createElement('button');
+  chip.className = 'tag-chip';
+  chip.textContent = '!' + time.toLowerCase().replace(/\s/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  chip.onclick = () => send(chip.textContent, pick(A01_DEMO.analiseTemplates).replace('{time}', time));
+  timeChips.appendChild(chip);
+});
+
+const tagChips = document.getElementById('tagChips');
+A01_DEMO.tagWords.forEach((word) => {
+  const chip = document.createElement('button');
+  chip.className = 'tag-chip';
+  chip.textContent = '!' + word;
+  chip.onclick = () => {
+    const msg = pick(A01_DEMO.tagMessages).replace('{a}', '@você').replace('{b}', '@Você').replace('{word}', word);
+    send(`!${word} @Você`, msg);
+  };
+  tagChips.appendChild(chip);
+});
+</script>
+</body>
+</html>

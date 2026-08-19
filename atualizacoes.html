@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atualizações — A01</title>
+<meta name="description" content="O que mudou na A01, release a release." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span><span>A01</span></a>
+    <nav class="mainnav" id="nav">
+      <a href="index.html">Início</a>
+      <a href="previa.html">Prévia</a>
+      <a href="comandos.html">Comandos</a>
+      <a href="guias.html">Guias</a>
+      <a href="atualizacoes.html" class="active">Atualizações</a>
+      <a href="previa.html" class="navcta">Testar agora</a>
+    </nav>
+    <button class="navtoggle" id="navtoggle" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap">
+    <p class="eyebrow">Changelog</p>
+    <h2 style="font-size:clamp(28px,4vw,42px)">O que mudou, na ordem em que mudou.</h2>
+    <p class="section-desc">Registro público das atualizações da A01. Mudanças internas de manutenção não entram aqui — só o que afeta como o bot se comporta ou o que ele sabe fazer.</p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap" style="max-width:820px">
+    <div class="timeline">
+
+      <div class="entry">
+        <span class="badge new">grande atualização</span>
+        <div class="date">Painel do dono, fase 1 a 3</div>
+        <p>Controle remoto completo, sem precisar de acesso técnico ao servidor pra manutenção do dia a dia.</p>
+        <ul>
+          <li><code>!atualizar</code> e <code>!reiniciar</code> — atualiza e reinicia o bot direto do WhatsApp</li>
+          <li><code>!modoliteglobal</code> — modo de emergência sob instabilidade</li>
+          <li><code>!antipv</code> — filtro de mensagem privada não solicitada</li>
+          <li><code>!categorias</code> / <code>!subcategorias</code> — liga/desliga qualquer sistema, em cascata ou fino</li>
+          <li>Auto-resposta e auto-reação por palavra-gatilho, sem precisar de comando exato</li>
+          <li>Cooldown configurável por comando, casos de moderação formais, transmissão privada opt-in</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <span class="badge new">novo sistema</span>
+        <div class="date">226 etiquetas de brincadeira</div>
+        <p>Cada palavra virou o próprio comando — <code>!lindo</code>, <code>!chato</code>, <code>!idiota</code> e por aí vai — com placar individual em <code>!rank&lt;palavra&gt;</code>. Pares masculino/feminino equalizados, mais universais e político-jocosos.</p>
+        <ul>
+          <li>Comandos individuais em vez de um "guarda-chuva" — cada um aparece certo no <code>!help</code> e no <code>!buscarcomando</code></li>
+          <li>Ficaram de fora, por decisão deliberada: tags que rotulam/ranqueiam pessoa real como discurso de ódio, e a versão sexual explícita — risco real de virar ferramenta de assédio dentro do grupo</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <span class="badge new">novo sistema</span>
+        <div class="date">O grupo alimenta o próprio bot</div>
+        <p><code>!addfrase</code> deixa qualquer membro adicionar a própria piada, cantada, motivacional, verdade, desafio ou charada — entra direto no sorteio, sem aprovação prévia. <code>!listfrases</code> mostra o que já foi adicionado; <code>!delfrase</code> remove (autor ou admin).</p>
+      </div>
+
+      <div class="entry">
+        <div class="date">Pacote de diversão</div>
+        <p>Análise (zoeira) de 39 times de futebol brasileiros, novos minijogos de mesa (verdade-ou-desafio, eu-nunca, você-preferia, charada em emoji, Uno rápido), e os bancos fixos de piada/motivacional/cantada/charada praticamente dobraram de tamanho.</p>
+      </div>
+
+      <div class="entry">
+        <div class="date">Site público (você está aqui)</div>
+        <p>Prévia interativa, catálogo pesquisável, guias por sistema e este changelog — pra quem administra um grupo decidir com informação antes de adicionar a A01.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>A01 — bot de WhatsApp com personalidade própria.</span>
+    <nav style="display:flex; gap:18px">
+      <a href="index.html">Início</a>
+      <a href="comandos.html">Comandos</a>
+      <a href="guias.html">Guias</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navtoggle').addEventListener('click', () => document.getElementById('nav').classList.toggle('open'));
+</script>
+</body>
+</html>
